@@ -1,16 +1,40 @@
-# React + Vite
+# SnackSwipe Pro 🍜
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+A fun food discovery app where you swipe to find your next favorite meal.
 
-Currently, two official plugins are available:
+## What it does
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+- Swipe right on foods you like, left on ones you don't
+- The app learns your taste preferences as you swipe
+- View all your liked foods in the matches section
 
-## React Compiler
+## Tech
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- React + Vite
+- Tailwind CSS
+- Framer Motion
+- Zustand for state
 
-## Expanding the ESLint configuration
+## Run locally
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```bash
+npm install
+npm run dev
+```
+
+Then open <http://localhost:5173>
+
+## Features
+
+- **Onboarding** - Quick questions to set your initial preferences
+- **Swipe Deck** - Tinder-style card swiping with 3D effects
+- **Taste Profile** - Tracks spice tolerance, veg preference, budget
+- **Matches** - Grid view of all your liked foods
+
+## Screenshots
+
+The app uses a comic-style design with the Bangers font for headers.
+
+## License
+
+MIT
