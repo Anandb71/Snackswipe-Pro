@@ -1,35 +1,97 @@
-import { useState } from 'react'
-import reactLogo from './assets/react.svg'
-import viteLogo from '/vite.svg'
-import './App.css'
+import React from 'react';
+import { BrowserRouter, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 
-function App() {
-  const [count, setCount] = useState(0)
+import NoiseOverlay from './components/NoiseOverlay';
+import CustomCursor from './components/CustomCursor';
+import ParallaxContainer from './components/ParallaxContainer';
+
+import Onboarding from './pages/Onboarding';
+import Discover from './pages/Discover';
+import Matches from './pages/Matches';
+
+import { useTasteProfile } from './store/useTasteProfile';
+
+const pageVariants = {
+  initial: { opacity: 0, y: 20 },
+  animate: { opacity: 1, y: 0 },
+  exit: { opacity: 0, y: -20 },
+};
+
+const pageTransition = {
+  type: 'spring',
+  stiffness: 300,
+  damping: 30,
+};
+
+function AnimatedRoutes() {
+  const location = useLocation();
+  const { onboardingComplete } = useTasteProfile();
 
   return (
-    <>
-      <div>
-        <a href="https://vite.dev" target="_blank">
-          <img src={viteLogo} className="logo" alt="Vite logo" />
-        </a>
-        <a href="https://react.dev" target="_blank">
-          <img src={reactLogo} className="logo react" alt="React logo" />
-        </a>
-      </div>
-      <h1>Vite + React</h1>
-      <div className="card">
-        <button onClick={() => setCount((count) => count + 1)}>
-          count is {count}
-        </button>
-        <p>
-          Edit <code>src/App.jsx</code> and save to test HMR
-        </p>
-      </div>
-      <p className="read-the-docs">
-        Click on the Vite and React logos to learn more
-      </p>
-    </>
-  )
+    <AnimatePresence mode="wait">
+      <Routes location={location} key={location.pathname}>
+        <Route
+          path="/"
+          element={
+            onboardingComplete ? (
+              <Navigate to="/discover" replace />
+            ) : (
+              <motion.div
+                variants={pageVariants}
+                initial="initial"
+                animate="animate"
+                exit="exit"
+                transition={pageTransition}
+              >
+                <Onboarding />
+              </motion.div>
+            )
+          }
+        />
+        <Route
+          path="/discover"
+          element={
+            <motion.div
+              variants={pageVariants}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              transition={pageTransition}
+            >
+              <Discover />
+            </motion.div>
+          }
+        />
+        <Route
+          path="/matches"
+          element={
+            <motion.div
+              variants={pageVariants}
+              initial="initial"
+              animate="animate"
+              exit="exit"
+              transition={pageTransition}
+            >
+              <Matches />
+            </motion.div>
+          }
+        />
+      </Routes>
+    </AnimatePresence>
+  );
 }
 
-export default App
+function App() {
+  return (
+    <BrowserRouter>
+      <ParallaxContainer>
+        <NoiseOverlay />
+        <CustomCursor />
+        <AnimatedRoutes />
+      </ParallaxContainer>
+    </BrowserRouter>
+  );
+}
+
+export default App;
